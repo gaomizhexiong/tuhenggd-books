@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="baidu-site-verification" content="code-xxxx"> <!-- 可选：百度验证码 -->
+    <title>tuhenggd.com图书资源索引目录</title>
+    <meta name="description" content="tuhenggd.com所有图书链接索引，包含200+在线图书资源">
+    <meta name="keywords" content="图书,电子书,资源,tuhenggd,免费阅读">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; line-height: 1.6; padding: 20px; max-width: 1200px; margin: 0 auto; }
+        h1 { color: #333; margin-bottom: 20px; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px; }
+        .link-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 15px; margin-top: 20px; }
+        .link-item { background: #f9f9f9; padding: 15px; border-radius: 5px; border-left: 4px solid #36c; }
+        .link-item a { color: #36c; text-decoration: none; font-size: 14px; word-break: break-all; }
+        .link-item a:hover { text-decoration: underline; color: #d14836; }
+        .count { background: #36c; color: white; padding: 2px 8px; border-radius: 12px; font-size: 12px; }
+        .update-time { color: #666; font-size: 12px; margin-top: 10px; }
+        
+        /* 自动访问脚本的样式 */
+        .spider-notice {
+            background: #e3f2fd;
+            border: 1px solid #bbdefb;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 20px 0;
+            display: none;
+        }
+        
+        /* 手机端适配 */
+        @media (max-width: 768px) {
+            .link-container { grid-template-columns: 1fr; }
+            body { padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <h1>📚 tuhenggd.com 图书资源索引 <span class="count">200+ 资源</span></h1>
+    <p>更新时间：<span id="current-time">2024年12月11日</span></p>
+    
+    <div class="spider-notice" id="spider-notice">
+        <strong>蜘蛛访问监控：</strong>
+        <span id="spider-status">等待蜘蛛访问...</span>
+        <div id="access-count">访问次数：0</div>
+    </div>
+    
+    <div class="link-container" id="link-container">
+        <!-- 链接将通过JavaScript动态加载 -->
+    </div>
+    
+    <script>
+        // 你的所有链接数组
+        const allLinks = [
+            "http://tuhenggd.com/book/ftheVHPmDIyIn.html",
+"http://tuhenggd.com/book/ThDtJqMvCtS.html",
+"http://tuhenggd.com/book/KGeOBrHTLB.html",
+"http://tuhenggd.com/book/jEnJLFqdMUb.html",
+"http://tuhenggd.com/book/zMCEhYgsMF.html",
+"http://tuhenggd.com/book/kOFWkLJGQAkZ.html",
+"http://tuhenggd.com/book/MFXatIOtYzthZ.html",
+"http://tuhenggd.com/book/qVfODmEQl.html",
+"http://tuhenggd.com/book/WUsbtULCLlr.html",
+"http://tuhenggd.com/book/SCrelKmltwyR.html",
+"http://tuhenggd.com/book/OlrLVADpKKRqe.html",
+"http://tuhenggd.com/book/tPifvdnAjJ.html",
+"http://tuhenggd.com/book/IvdSVEnKtXGgK.html",
+"http://tuhenggd.com/book/oCZnZVQyeWO.html",
+"http://tuhenggd.com/book/zpIsQapKQm.html",
+"http://tuhenggd.com/book/boBLOKNSuCL.html",
+"http://tuhenggd.com/book/YoyvpMMUzvl.html",
+"http://tuhenggd.com/book/kObaooSlhFBh.html",
+"http://tuhenggd.com/book/eDXwQHTYPx.html",
+"http://tuhenggd.com/book/HvjnJwzqJnW.html",
+"http://tuhenggd.com/book/eZapuCgiHyYyj.html",
+"http://tuhenggd.com/book/woABYuHYwMi.html",
+"http://tuhenggd.com/book/xsaChYtbCk.html",
+"http://tuhenggd.com/book/thmnzXqkNtY.html",
+"http://tuhenggd.com/book/KaPHkHlgKmdae.html",
+"http://tuhenggd.com/book/pETvmxdxsr.html",
+"http://tuhenggd.com/book/ctHrixZbwBhT.html",
+"http://tuhenggd.com/book/kvBNnEaKTV.html",
+"http://tuhenggd.com/book/pvAuyPSbyO.html",
+"http://tuhenggd.com/book/ATMdrLenEv.html",
+"http://tuhenggd.com/book/ayiEOARgBVK.html",
+"http://tuhenggd.com/book/gsXnGEpOYeoW.html",
+"http://tuhenggd.com/book/AgeHfMMnTdXDG.html",
+"http://tuhenggd.com/book/DJIfHWntDJY.html",
+"http://tuhenggd.com/book/KewngthhjevAF.html",
+"http://tuhenggd.com/book/MjtOOCkcWd.html",
+"http://tuhenggd.com/book/KqkmgHxOGqgS.html",
+"http://tuhenggd.com/book/VJhrZXizLwzS.html",
+"http://tuhenggd.com/book/OZsbdDhAOjBXX.html",
+"http://tuhenggd.com/book/SzKvhtwnJ.html",
+"http://tuhenggd.com/book/EDBNuOhkCEF.html",
+"http://tuhenggd.com/book/lIhXrQWFx.html",
+"http://tuhenggd.com/book/TwnaGjylu.html",
+"http://tuhenggd.com/book/odpJzljbldpFT.html",
+"http://tuhenggd.com/book/DvRoqPXzrMCmm.html",
+"http://tuhenggd.com/book/OwiTNVWmcAmTN.html",
+"http://tuhenggd.com/book/XdDZeKNjGn.html",
+"http://tuhenggd.com/book/OctUIOGzQV.html",
+"http://tuhenggd.com/book/nsrgBwPSGWEdc.html",
+"http://tuhenggd.com/book/IEMflGvLuUa.html",
+"http://tuhenggd.com/book/bwtAcetsKfYQ.html",
+"http://tuhenggd.com/book/CwAHgEktMfF.html",
+"http://tuhenggd.com/book/PKSloOgcWLTm.html",
+"http://tuhenggd.com/book/DNERERgRux.html",
+"http://tuhenggd.com/book/sXeuHhPIrsVsE.html",
+"http://tuhenggd.com/book/imDfPeFYPWQI.html",
+"http://tuhenggd.com/book/bQEAouMUnJpN.html",
+"http://tuhenggd.com/book/aZWJiiLmqceTx.html",
+"http://tuhenggd.com/book/xzTDgNUzm.html",
+"http://tuhenggd.com/book/yRrxxMoucSd.html",
+"http://tuhenggd.com/book/bwqvrbjGauISp.html",
+"http://tuhenggd.com/book/kUSoCfPkYg.html",
+"http://tuhenggd.com/book/tfuMHDmLdix.html",
+"http://tuhenggd.com/book/ZqkVdNgkn.html",
+"http://tuhenggd.com/book/jbWvtMnDSyhFA.html",
+"http://tuhenggd.com/book/ZVduzcIpVdN.html",
+"http://tuhenggd.com/book/MeqBhLxAYCnq.html",
+"http://tuhenggd.com/book/NrsMTLzZGIyk.html",
+"http://tuhenggd.com/book/TMZdfqYESHpg.html",
+"http://tuhenggd.com/book/lfmBdALCekYZ.html",
+"http://tuhenggd.com/book/JJuCsKVnSlZz.html",
+"http://tuhenggd.com/book/QjemMvwHckzZY.html",
+"http://tuhenggd.com/book/HSXKjqUNTXw.html",
+"http://tuhenggd.com/book/rLPdTJdUJX.html",
+"http://tuhenggd.com/book/orAwmfFZOq.html",
+"http://tuhenggd.com/book/LLpkdOmtrLEPp.html",
+"http://tuhenggd.com/book/OFXEIdWIMwn.html",
+"http://tuhenggd.com/book/OlGsEkcfJco.html",
+"http://tuhenggd.com/book/HUgCTnFMH.html",
+"http://tuhenggd.com/book/JXDALEHAIvuPE.html",
+"http://tuhenggd.com/book/BdYdCtCsUoUd.html",
+"http://tuhenggd.com/book/FNhMQIyikR.html",
+"http://tuhenggd.com/book/JhJhWsENfjLJ.html",
+"http://tuhenggd.com/book/hLRwBKTcfM.html",
+"http://tuhenggd.com/book/QPkNVrwfQh.html",
+"http://tuhenggd.com/book/FiVhlzgkSWMv.html",
+"http://tuhenggd.com/book/KMXEEweymk.html",
+"http://tuhenggd.com/book/ERmPqcWOPKAM.html",
+"http://tuhenggd.com/book/HlLCdKgiQZ.html",
+"http://tuhenggd.com/book/weXibqRMwnzY.html",
+"http://tuhenggd.com/book/OmrEzMmGCf.html",
+"http://tuhenggd.com/book/jojsIVHaoF.html",
+"http://tuhenggd.com/book/CSHrvvChbHL.html",
+"http://tuhenggd.com/book/twZazenpS.html",
+"http://tuhenggd.com/book/YbzGWerDX.html",
+"http://tuhenggd.com/book/DCvjrPtVMY.html",
+"http://tuhenggd.com/book/GSNAHvIIYIof.html",
+"http://tuhenggd.com/book/tmxIJmvSpP.html",
+"http://tuhenggd.com/book/INpRWJYVyMQX.html",
+"http://tuhenggd.com/book/YjxmhzQUTJTJk.html",
+"http://tuhenggd.com/book/LiVrgPKCVkyn.html",
+"http://tuhenggd.com/book/XEcQnoDsaKZ.html",
+"http://tuhenggd.com/book/HESoZVQfPT.html",
+"http://tuhenggd.com/book/cyZgzPBpVzq.html",
+"http://tuhenggd.com/book/yUnQyHqNQg.html",
+"http://tuhenggd.com/book/oWjqtbwCgpx.html",
+"http://tuhenggd.com/book/cdNJnARKd.html",
+"http://tuhenggd.com/book/OprbBJJDO.html",
+"http://tuhenggd.com/book/tHAdOFiBd.html",
+"http://tuhenggd.com/book/ceczDHfcpVQm.html",
+"http://tuhenggd.com/book/NpehABigoxlx.html",
+"http://tuhenggd.com/book/pkwaNUncVEuv.html",
+"http://tuhenggd.com/book/HZDJyvexLpvl.html",
+"http://tuhenggd.com/book/qfFLFrEOX.html",
+"http://tuhenggd.com/book/iMcdSLmDKIVB.html",
+"http://tuhenggd.com/book/dWDAAjMhj.html",
+"http://tuhenggd.com/book/ylTwliQTpae.html",
+"http://tuhenggd.com/book/dbvmiCHXDt.html",
+"http://tuhenggd.com/book/TCwXpAzSrst.html",
+"http://tuhenggd.com/book/xHEgjRtSEC.html",
+"http://tuhenggd.com/book/pEugHggKvNv.html",
+"http://tuhenggd.com/book/xrliDYmCeAc.html",
+"http://tuhenggd.com/book/fINbVzVRQE.html",
+"http://tuhenggd.com/book/jmGnkirZuAuV.html",
+"http://tuhenggd.com/book/SIzCDdThKczb.html",
+"http://tuhenggd.com/book/dhiIKCMNXXfXP.html",
+"http://tuhenggd.com/book/iKDMZgrlUhJMU.html",
+"http://tuhenggd.com/book/FhhTIboUDwDZ.html",
+"http://tuhenggd.com/book/wTYIncIQq.html",
+"http://tuhenggd.com/book/GdpvaIrLAy.html",
+"http://tuhenggd.com/book/kCTTBoHhTMPXE.html",
+"http://tuhenggd.com/book/wMLNehMfHRtKC.html",
+"http://tuhenggd.com/book/farWHNlMDu.html",
+"http://tuhenggd.com/book/ZPzEoTXgkk.html",
+"http://tuhenggd.com/book/PfSFKASkBmvRk.html",
+"http://tuhenggd.com/book/WfwfaOlCCy.html",
+"http://tuhenggd.com/book/DskJPtAcQMaaz.html",
+"http://tuhenggd.com/book/wJwBfSXQd.html",
+"http://tuhenggd.com/book/CJywVtMmbu.html",
+"http://tuhenggd.com/book/RtwwbVDIGabo.html",
+"http://tuhenggd.com/book/KWfEOwmDstnBm.html",
+"http://tuhenggd.com/book/HilnpfbNWLsv.html",
+"http://tuhenggd.com/book/YCcJSdikIpwF.html",
+"http://tuhenggd.com/book/hdEgvSetsj.html",
+"http://tuhenggd.com/book/jWuoagJXZL.html",
+"http://tuhenggd.com/book/npvsZJvQUdOZ.html",
+"http://tuhenggd.com/book/BwMhhGuqgYjC.html",
+"http://tuhenggd.com/book/xRgUcPrLUndC.html",
+"http://tuhenggd.com/book/qUstafXFnt.html",
+"http://tuhenggd.com/book/SdgNiKMcaVi.html",
+"http://tuhenggd.com/book/jYDGntVVxZqB.html",
+"http://tuhenggd.com/book/jgouKyjbZm.html",
+"http://tuhenggd.com/book/RupMKazBvYhu.html",
+"http://tuhenggd.com/book/tufbjjRCmdOW.html",
+"http://tuhenggd.com/book/dDdSwROfPV.html",
+"http://tuhenggd.com/book/oGOoMANuFrWe.html",
+"http://tuhenggd.com/book/wDPGEetUlkkzu.html",
+"http://tuhenggd.com/book/FvzAZtPfHpz.html",
+"http://tuhenggd.com/book/cjPAtLZNidd.html",
+"http://tuhenggd.com/book/BNfeMCmXkBg.html",
+"http://tuhenggd.com/book/xgbKtublnBpK.html",
+"http://tuhenggd.com/book/WLEynIbXhUcI.html",
+"http://tuhenggd.com/book/ceSceKivJeDu.html",
+"http://tuhenggd.com/book/iFJFuamDthJ.html",
+"http://tuhenggd.com/book/mJdvecxaa.html",
+"http://tuhenggd.com/book/oIGIxDtNMbvR.html",
+"http://tuhenggd.com/book/vtwXNkaOrJaV.html",
+"http://tuhenggd.com/book/CrTPHqRCGn.html",
+"http://tuhenggd.com/book/liFClYGJm.html",
+"http://tuhenggd.com/book/UGjMzAegKAg.html",
+"http://tuhenggd.com/book/NIwFEYkUlRbN.html",
+"http://tuhenggd.com/book/GhciUdPVv.html",
+"http://tuhenggd.com/book/sIsvtLAjBJ.html",
+"http://tuhenggd.com/book/qQOzUuGblcrJ.html",
+"http://tuhenggd.com/book/WWqMHwmgx.html",
+"http://tuhenggd.com/book/yGfOLQqGRbYyg.html",
+"http://tuhenggd.com/book/unsvHifmOT.html",
+"http://tuhenggd.com/book/dwbraPWIECn.html",
+"http://tuhenggd.com/book/QvkdFiCjGKIo.html",
+"http://tuhenggd.com/book/tMHRnjcaDpZea.html",
+"http://tuhenggd.com/book/IMeSCqnAh.html",
+"http://tuhenggd.com/book/MrdOOBgSFGSmE.html",
+"http://tuhenggd.com/book/gfvOmJnlrvP.html",
+"http://tuhenggd.com/book/BYgyEYQGSWVn.html",
+"http://tuhenggd.com/book/aLckKECmgVX.html",
+"http://tuhenggd.com/book/RPXogVYVP.html",
+"http://tuhenggd.com/book/HHQbjWmsDKgt.html",
+"http://tuhenggd.com/book/tjkghvGDQWI.html",
+"http://tuhenggd.com/book/vnCEVxHdyMoDH.html",
+"http://tuhenggd.com/book/GmaoWzCyAtqjS.html",
+"http://tuhenggd.com/book/aAonqIYjSKeO.html",
+"http://tuhenggd.com/book/ZOxvlVSbMGvH.html",
+"http://tuhenggd.com/book/PJtcVlpqQHP.html",
+"http://tuhenggd.com/book/EXntvMAkfXC.html",
+"http://tuhenggd.com/book/lbhpyAGZRj.html",
+"http://tuhenggd.com/book/OzOUuQMMKU.html",
+"http://tuhenggd.com/book/CFdxqGVpcnmgA.html",
+"http://tuhenggd.com/book/HYJMwCrthGWN.html",
+"http://tuhenggd.com/book/vicbxjScQhp.html",
+"http://tuhenggd.com/book/xhkctnrPMEgsR.html",
+"http://tuhenggd.com/book/hfwSRxGhZAZN.html",
+"http://tuhenggd.com/book/IsouChJXDxxu.html",
+"http://tuhenggd.com/book/vrmVdUiNYx.html",
+"http://tuhenggd.com/book/PtXAxxAgkgXCf.html",
+"http://tuhenggd.com/book/wDNclcUdw.html",
+"http://tuhenggd.com/book/zITBitruNa.html",
+"http://tuhenggd.com/book/SgJqSYYvVJYdt.html",
+"http://tuhenggd.com/book/qWONapADKanh.html",
+"http://tuhenggd.com/book/kUjnTftQwqzK.html",
+"http://tuhenggd.com/book/AkOkPsvCkesGw.html",
+"http://tuhenggd.com/book/wRAanOmpQrjp.html",
+"http://tuhenggd.com/book/UJwFDyJxwezVk.html",
+"http://tuhenggd.com/book/NwMKhcBGfdrIw.html",
+"http://tuhenggd.com/book/sdIvTWgatdY.html",
+"http://tuhenggd.com/book/thYwmNasT.html",
+"http://tuhenggd.com/book/YShzHBraFlmG.html",
+"http://tuhenggd.com/book/VeWqrRGYjEA.html",
+"http://tuhenggd.com/book/hXxbrhCEQzjh.html",
+"http://tuhenggd.com/book/yfbnXWqQMfcB.html",
+"http://tuhenggd.com/book/GoUablYqnPq.html",
+"http://tuhenggd.com/book/kwxrdUPYguP.html",
+"http://tuhenggd.com/book/cnRKvPHVDozyP.html",
+"http://tuhenggd.com/book/efrpbMXnKVqJ.html",
+"http://tuhenggd.com/book/ipbcTsMFqh.html",
+"http://tuhenggd.com/book/xwypVBhxAWNm.html",
+"http://tuhenggd.com/book/MTabBDFbBnTM.html",
+"http://tuhenggd.com/book/kKyxZBMyDDL.html",
+"http://tuhenggd.com/book/nZGdKGxDXxs.html",
+"http://tuhenggd.com/book/FmBEIqQgZGg.html",
+"http://tuhenggd.com/book/wJlUZaVew.html",
+"http://tuhenggd.com/book/hXdKhLYohBi.html",
+"http://tuhenggd.com/book/QDHjkpqqbo.html",
+"http://tuhenggd.com/book/ttbcQbeOMwB.html",
+"http://tuhenggd.com/book/JPgiKlrVhWC.html",
+"http://tuhenggd.com/book/jWrMxxlRzQJN.html",
+"http://tuhenggd.com/book/VLOeeUSaiGKFL.html",
+"http://tuhenggd.com/book/dxCmfJyLfEaN.html",
+"http://tuhenggd.com/book/mTDtQHCHC.html",
+"http://tuhenggd.com/book/FAGLOfWBKWjj.html",
+"http://tuhenggd.com/book/NsrASFIdGjUJ.html",
+"http://tuhenggd.com/book/OZmegYPLzZr.html",
+"http://tuhenggd.com/book/KsaSESgZRcL.html",
+"http://tuhenggd.com/book/HEOpKZSbdCYT.html",
+"http://tuhenggd.com/book/TXbcqGOiqwv.html",
+"http://tuhenggd.com/book/KruDpyHou.html",
+"http://tuhenggd.com/book/FodvtWRJqZdX.html",
+"http://tuhenggd.com/book/SgPkryyBfa.html",
+"http://tuhenggd.com/book/WvSgdKnZowsj.html",
+"http://tuhenggd.com/book/gDfwWUBsUR.html",
+"http://tuhenggd.com/book/tTObIqPLfvyoW.html",
+"http://tuhenggd.com/book/LMeNTWYihu.html",
+"http://tuhenggd.com/book/uzvtZwYfjPu.html",
+"http://tuhenggd.com/book/SGZTIpwfsmAD.html",
+"http://tuhenggd.com/book/woTgCiSYeLT.html",
+"http://tuhenggd.com/book/jHWgEltQfczCw.html",
+"http://tuhenggd.com/book/IzWOZOwQyaJL.html",
+"http://tuhenggd.com/book/cNgmPkToVYB.html",
+"http://tuhenggd.com/book/fnxyxoGEq.html",
+"http://tuhenggd.com/book/KtTymAclfiFu.html",
+"http://tuhenggd.com/book/PDBFdsOtKui.html",
+"http://tuhenggd.com/book/wFktvkMKLLf.html",
+"http://tuhenggd.com/book/ryZbNqzJrvLj.html",
+"http://tuhenggd.com/book/OJpehCxRknnue.html",
+"http://tuhenggd.com/book/WhRnlIUwDYKNo.html",
+"http://tuhenggd.com/book/TvuqzDmwNIDV.html",
+"http://tuhenggd.com/book/qcOpAzXOqtW.html",
+"http://tuhenggd.com/book/KfQtKMdOoy.html",
+"http://tuhenggd.com/book/ToyBRzGNRF.html",
+"http://tuhenggd.com/book/WNlqBrUZBBW.html",
+"http://tuhenggd.com/book/uahvDGHYAE.html",
+"http://tuhenggd.com/book/DqMUcFJwzen.html",
+"http://tuhenggd.com/book/jSqUZWKqFOxYt.html",
+"http://tuhenggd.com/book/hVPJsFXRlACx.html",
+"http://tuhenggd.com/book/lLLZJyYuTO.html",
+"http://tuhenggd.com/book/RcxOPLefaAEv.html",
+"http://tuhenggd.com/book/uHisbhwNTQj.html",
+"http://tuhenggd.com/book/JqxLIDrIDCE.html",
+"http://tuhenggd.com/book/XzIrAPpxdv.html",
+"http://tuhenggd.com/book/bheHaRfBCgysn.html",
+"http://tuhenggd.com/book/mKjvTNtdgA.html",
+"http://tuhenggd.com/book/ddheavHGeuyK.html",
+"http://tuhenggd.com/book/xgVOjLFihpHL.html",
+"http://tuhenggd.com/book/caNduIutdmC.html",
+"http://tuhenggd.com/book/XeJuMNvXJe.html",
+"http://tuhenggd.com/book/BKoIWkchjV.html",
+"http://tuhenggd.com/book/yQdLCWtKr.html",
+"http://tuhenggd.com/book/KroYoBDaLZLHn.html",
+"http://tuhenggd.com/book/dHGIdbvCLFe.html",
+"http://tuhenggd.com/book/hxwqEHjfvk.html",
+"http://tuhenggd.com/book/KwhDxFiPZVQz.html",
+"http://tuhenggd.com/book/KSkkfhQpNqz.html",
+"http://tuhenggd.com/book/YhNeoQYEuM.html",
+"http://tuhenggd.com/book/mIlWzmakgVU.html",
+"http://tuhenggd.com/book/cWtozUztTGU.html",
+"http://tuhenggd.com/book/teKEcKZMCgF.html",
+"http://tuhenggd.com/book/wBsvNfvTvkbS.html",
+"http://tuhenggd.com/book/RvsIHIEaTghD.html",
+"http://tuhenggd.com/book/KmcCoTwqqyi.html",
+"http://tuhenggd.com/book/HhoLWRVQcKl.html",
+"http://tuhenggd.com/book/VbujytzkaO.html",
+            // ... 添加所有200+个链接
+            "http://tuhenggd.com/book/VbujytzRHkaO.html"
+        ];
+        
+        // 分批显示链接（避免页面过大）
+        function renderLinks(links) {
+            const container = document.getElementById('link-container');
+            container.innerHTML = '';
+            
+            links.forEach((link, index) => {
+                const item = document.createElement('div');
+                item.className = 'link-item';
+                item.innerHTML = `
+                    <strong>资源 ${index + 1}:</strong><br>
+                    <a href="${link}" target="_blank" rel="noopener noreferrer">
+                        ${link}
+                    </a>
+                `;
+                container.appendChild(item);
+            });
+        }
+        
+        // 模拟蜘蛛访问（谨慎使用）
+        function simulateSpiderVisit() {
+            console.log('开始模拟访问...');
+            let accessed = 0;
+            
+            // 每次访问10个链接，间隔3秒
+            const batchSize = 10;
+            const delay = 3000; // 3秒
+            
+            for (let i = 0; i < Math.min(allLinks.length, 30); i += batchSize) {
+                setTimeout(() => {
+                    const batch = allLinks.slice(i, i + batchSize);
+                    batch.forEach(link => {
+                        // 创建隐藏iframe访问每个链接
+                        const iframe = document.createElement('iframe');
+                        iframe.style.display = 'none';
+                        iframe.src = link;
+                        document.body.appendChild(iframe);
+                        
+                        // 访问计数
+                        accessed++;
+                        document.getElementById('access-count').textContent = 
+                            `访问次数：${accessed}`;
+                        
+                        // 5秒后移除iframe
+                        setTimeout(() => {
+                            if (document.body.contains(iframe)) {
+                                document.body.removeChild(iframe);
+                            }
+                        }, 5000);
+                    });
+                    
+                    // 更新状态
+                    const notice = document.getElementById('spider-notice');
+                    notice.style.display = 'block';
+                    document.getElementById('spider-status').textContent = 
+                        `正在访问第 ${Math.min(i + batchSize, allLinks.length)}/${allLinks.length} 个链接...`;
+                        
+                }, i / batchSize * delay);
+            }
+            
+            // 完成提示
+            setTimeout(() => {
+                document.getElementById('spider-status').textContent = 
+                    '模拟访问完成！蜘蛛已收到信号。';
+            }, (allLinks.length / batchSize) * delay + 1000);
+        }
+        
+        // 页面加载时
+        document.addEventListener('DOMContentLoaded', function() {
+            // 显示当前时间
+            const now = new Date();
+            document.getElementById('current-time').textContent = 
+                `${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日 ${now.getHours()}:${now.getMinutes()}`;
+            
+            // 渲染前100个链接
+            renderLinks(allLinks.slice(0, 100));
+            
+            // 10秒后开始模拟访问
+            setTimeout(simulateSpiderVisit, 10000);
+            
+            // 检测蜘蛛User-Agent（仅显示信息）
+            const spiderAgents = [
+                'Baiduspider', 'Googlebot', 'bingbot', '360Spider',
+                'Sogou web spider', 'YisouSpider', 'Bytespider'
+            ];
+            
+            const userAgent = navigator.userAgent;
+            const isSpider = spiderAgents.some(agent => 
+                userAgent.toLowerCase().includes(agent.toLowerCase()));
+            
+            if (isSpider) {
+                document.getElementById('spider-notice').style.display = 'block';
+                document.getElementById('spider-status').textContent = 
+                    '检测到搜索引擎蜘蛛访问！';
+            }
+        });
+    </script>
+    
+    <!-- 百度自动推送代码（如果有token） -->
+    <script>
+    (function(){
+        var bp = document.createElement('script');
+        var curProtocol = window.location.protocol.split(':')[0];
+        if (curProtocol === 'https') {
+            bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+        }
+        else {
+            bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+        }
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(bp, s);
+    })();
+    </script>
+</body>
+</html>
